@@ -14,7 +14,7 @@
             productName: "Nike Hoodie",
             price: 70.00,
             brand: "Nike",
-            description: "Great hoodie!"
+            description: "Great hoodie!",
             Reviews: [
                 {
                     Id: 1,
