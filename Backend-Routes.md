@@ -59,8 +59,7 @@ Returns the information about the current user that is logged in.
         "id": 1,
         "firstName": "John",
         "lastName": "Smith",
-        "email": "john.smith@gmail.com",
-        "username": "JohnSmith"
+        "email": "john.smith@gmail.com"
       }
     }
     ```
@@ -110,7 +109,6 @@ information.
         "firstName": "John",
         "lastName": "Smith",
         "email": "john.smith@gmail.com",
-        "username": "JohnSmith",
         "token": ""
       }
     }
@@ -140,7 +138,7 @@ information.
       "message": "Validation error",
       "statusCode": 400,
       "errors": [
-        "Email or username is required",
+        "Email is required",
         "Password is required"
       ]
     }
@@ -164,7 +162,6 @@ user's information.
       "firstName": "John",
       "lastName": "Smith",
       "email": "john.smith@gmail.com",
-      "username": "JohnSmith",
       "password": "secret password"
     }
     ```
@@ -182,7 +179,6 @@ user's information.
         "firstName": "John",
         "lastName": "Smith",
         "email": "john.smith@gmail.com",
-        "username": "JohnSmith",
         "token": ""
       }
     }
@@ -204,22 +200,6 @@ user's information.
     }
     ```
 
-* Error response: User already exists with the specified username
-  * Status Code: 403
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "User already exists",
-      "statusCode": 403,
-      "errors": [
-        "User with that username already exists"
-      ]
-    }
-    ```
-
 * Error response: Body validation errors
   * Status Code: 400
   * Headers:
@@ -232,23 +212,22 @@ user's information.
       "statusCode": 400,
       "errors": [
         "Invalid email",
-        "Username is required",
         "First Name is required",
         "Last Name is required"
       ]
     }
     ```
 
-## SPOTS
+## Products
 
-### Get all Spots
+### Get all products
 
-Returns all the spots.
+Returns all the products.
 
 * Require Authentication: false
 * Request
   * Method: GET
-  * URL: /api/spots
+  * URL: /api/products
   * Body: none
 
 * Successful Response
@@ -259,36 +238,38 @@ Returns all the spots.
 
     ```json
     {
-      "Spots": [
+      "Products": [
         {
           "id": 1,
           "ownerId": 1,
-          "address": "123 Disney Lane",
-          "city": "San Francisco",
-          "state": "California",
-          "country": "United States of America",
-          "lat": 37.7645358,
-          "lng": -122.4730327,
-          "name": "App Academy",
-          "description": "Place where web developers are created",
-          "price": 123,
+          "productName": "Nike Hoodie",
+          "price": 70.00,
+          "brand": "Nike",
+          "stockQuantity": 50,
+          "description": "Winter Weather Durable",
+          "Reviews": [
+             {
+               "id": 1,
+               "userId": 2,
+               "review": "Super warm!",
+               "stars": 5
+             }
+          ],
           "createdAt": "2021-11-19 20:39:36",
           "updatedAt": "2021-11-19 20:39:36",
-          "avgRating": 4.5,
-          "previewImage": "image url"
         }
       ]
     }
     ```
 
-### Get all Spots owned by the Current User
+### Get all products owned by the Current User
 
-Returns all the spots owned (created) by the current user.
+Returns all the products owned (created) by the current user.
 
 * Require Authentication: true
 * Request
   * Method: GET
-  * URL: /api/spots/current
+  * URL: /api/products/current
   * Body: none
 
 * Successful Response
@@ -299,36 +280,38 @@ Returns all the spots owned (created) by the current user.
 
     ```json
     {
-      "Spots": [
+      "Products": [
         {
           "id": 1,
           "ownerId": 1,
-          "address": "123 Disney Lane",
-          "city": "San Francisco",
-          "state": "California",
-          "country": "United States of America",
-          "lat": 37.7645358,
-          "lng": -122.4730327,
-          "name": "App Academy",
-          "description": "Place where web developers are created",
-          "price": 123,
+          "productName": "Nike Hoodie",
+          "price": 70.00,
+          "brand": "Nike",
+          "stockQuantity": 50,
+          "description": "Winter Weather Durable",
+          "Reviews": [
+             {
+               "id": 1,
+               "userId": 2,
+               "review": "Super warm!",
+               "stars": 5
+             }
+          ],
           "createdAt": "2021-11-19 20:39:36",
           "updatedAt": "2021-11-19 20:39:36",
-          "avgRating": 4.5,
-          "previewImage": "image url"
         }
       ]
     }
     ```
 
-### Get details of a Spot from an id
+### Get details of a product from an id
 
-Returns the details of a spot specified by its id.
+Returns the details of a product specified by its id.
 
 * Require Authentication: false
 * Request
   * Method: GET
-  * URL: /api/spots/:spotId
+  * URL: /api/products/:productId
   * Body: none
 
 * Successful Response
@@ -341,29 +324,24 @@ Returns the details of a spot specified by its id.
     {
       "id": 1,
       "ownerId": 1,
-      "address": "123 Disney Lane",
-      "city": "San Francisco",
-      "state": "California",
-      "country": "United States of America",
-      "lat": 37.7645358,
-      "lng": -122.4730327,
-      "name": "App Academy",
-      "description": "Place where web developers are created",
-      "price": 123,
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-19 20:39:36" ,
-      "numReviews": 5,
-      "avgStarRating": 4.5,
-      "SpotImages": [
+      "productName": "Nike Hoodie",
+      "price": 70.00,
+      "brand": "Nike",
+      "stockQuantity": 50,
+      "description": "Winter Weather Durable",
+      "Reviews": [
+         {
+           "id": 1,
+           "userId": 2,
+           "review": "Super warm!",
+           "stars": 5
+         }
+      ],
+      "ProductImages": [
         {
           "id": 1,
           "url": "image url",
           "preview": true
-        },
-        {
-          "id": 2,
-          "url": "image url",
-          "preview": false
         }
       ],
       "Owner": {
@@ -374,7 +352,7 @@ Returns the details of a spot specified by its id.
     }
     ```
 
-* Error response: Couldn't find a Spot with the specified id
+* Error response: Couldn't find a product with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -382,34 +360,30 @@ Returns the details of a spot specified by its id.
 
     ```json
     {
-      "message": "Spot couldn't be found",
+      "message": "Product couldn't be found",
       "statusCode": 404
     }
     ```
 
-### Create a Spot
+### Create a product
 
-Creates and returns a new spot.
+Creates and returns a new product.
 
 * Require Authentication: true
 * Request
   * Method: POST
-  * URL: /api/spots
+  * URL: /api/products
   * Headers:
     * Content-Type: application/json
   * Body:
 
     ```json
     {
-      "address": "123 Disney Lane",
-      "city": "San Francisco",
-      "state": "California",
-      "country": "United States of America",
-      "lat": 37.7645358,
-      "lng": -122.4730327,
-      "name": "App Academy",
-      "description": "Place where web developers are created",
-      "price": 123
+      "productName": "Running Shoes",
+      "price": 120.00,
+      "brand": "Nike",
+      "stockQuantity": 200,
+      "description": "Will make you a better runner"
     }
     ```
 
@@ -423,15 +397,11 @@ Creates and returns a new spot.
     {
       "id": 1,
       "ownerId": 1,
-      "address": "123 Disney Lane",
-      "city": "San Francisco",
-      "state": "California",
-      "country": "United States of America",
-      "lat": 37.7645358,
-      "lng": -122.4730327,
-      "name": "App Academy",
-      "description": "Place where web developers are created",
-      "price": 123,
+      "productName": "Running Shoes",
+      "price": 120.00,
+      "brand": "Nike",
+      "stockQuantity": 200,
+      "description": "Will make you a better runner",
       "createdAt": "2021-11-19 20:39:36",
       "updatedAt": "2021-11-19 20:39:36"
     }
@@ -448,28 +418,24 @@ Creates and returns a new spot.
       "message": "Validation Error",
       "statusCode": 400,
       "errors": [
-        "Street address is required",
-        "City is required",
-        "State is required",
-        "Country is required",
-        "Latitude is not valid",
-        "Longitude is not valid",
-        "Name must be less than 50 characters",
-        "Description is required",
-        "Price per day is required"
+        "Product Name is required",
+        "Price is required",
+        "Brand is required",
+        "Stock Quantity is required",
+        "Description is required"
       ]
     }
     ```
 
-### Add an Image to a Spot based on the Spot's id
+### Add an image to a product based on the product's id
 
-Create and return a new image for a spot specified by id.
+Create and return a new image for a product specified by id.
 
 * Require Authentication: true
-* Require proper authorization: Spot must belong to the current user
+* Require proper authorization: Product must belong to the current user
 * Request
   * Method: POST
-  * URL: /api/spots/:spotId/images
+  * URL: /api/products/:productId/images
   * Headers:
     * Content-Type: application/json
   * Body:
@@ -495,7 +461,7 @@ Create and return a new image for a spot specified by id.
     }
     ```
 
-* Error response: Couldn't find a Spot with the specified id
+* Error response: Couldn't find a product with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -503,35 +469,33 @@ Create and return a new image for a spot specified by id.
 
     ```json
     {
-      "message": "Spot couldn't be found",
+      "message": "Product couldn't be found",
       "statusCode": 404
     }
     ```
 
-### Edit a Spot
+### Edit a product
 
-Updates and returns an existing spot.
+Updates and returns an existing product.
 
 * Require Authentication: true
-* Require proper authorization: Spot must belong to the current user
+* Require proper authorization: Product must belong to the current user
 * Request
   * Method: PUT
-  * URL: /api/spots/:spotId
+  * URL: /api/products/:productId
   * Headers:
     * Content-Type: application/json
   * Body:
 
     ```json
     {
-      "address": "123 Disney Lane",
-      "city": "San Francisco",
-      "state": "California",
-      "country": "United States of America",
-      "lat": 37.7645358,
-      "lng": -122.4730327,
-      "name": "App Academy",
-      "description": "Place where web developers are created",
-      "price": 123
+      "id": 1,
+      "ownerId": 1,
+      "productName": "Running Shoes",
+      "price": 120.00,
+      "brand": "Nike",
+      "stockQuantity": 100,
+      "description": "Will make you a better runner"
     }
     ```
 
@@ -545,15 +509,11 @@ Updates and returns an existing spot.
     {
       "id": 1,
       "ownerId": 1,
-      "address": "123 Disney Lane",
-      "city": "San Francisco",
-      "state": "California",
-      "country": "United States of America",
-      "lat": 37.7645358,
-      "lng": -122.4730327,
-      "name": "App Academy",
-      "description": "Place where web developers are created",
-      "price": 123,
+      "productName": "Running Shoes",
+      "price": 120.00,
+      "brand": "Nike",
+      "stockQuantity": 100,
+      "description": "Will make you a better runner",
       "createdAt": "2021-11-19 20:39:36",
       "updatedAt": "2021-11-20 10:06:40"
     }
@@ -570,20 +530,16 @@ Updates and returns an existing spot.
       "message": "Validation Error",
       "statusCode": 400,
       "errors": [
-        "Street address is required",
-        "City is required",
-        "State is required",
-        "Country is required",
-        "Latitude is not valid",
-        "Longitude is not valid",
-        "Name must be less than 50 characters",
-        "Description is required",
-        "Price per day is required"
+        "Product Name is required",
+        "Price is required",
+        "Brand is required",
+        "Stock Quantity is required",
+        "Description is required"
       ]
     }
     ```
 
-* Error response: Couldn't find a Spot with the specified id
+* Error response: Couldn't find a product with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -591,20 +547,20 @@ Updates and returns an existing spot.
 
     ```json
     {
-      "message": "Spot couldn't be found",
+      "message": "Product couldn't be found",
       "statusCode": 404
     }
     ```
 
-### Delete a Spot
+### Delete a product
 
-Deletes an existing spot.
+Deletes an existing product.
 
 * Require Authentication: true
-* Require proper authorization: Spot must belong to the current user
+* Require proper authorization: Product must belong to the current user
 * Request
   * Method: DELETE
-  * URL: /api/spots/:spotId
+  * URL: /api/products/:productId
   * Body: none
 
 * Successful Response
@@ -620,7 +576,7 @@ Deletes an existing spot.
     }
     ```
 
-* Error response: Couldn't find a Spot with the specified id
+* Error response: Couldn't find a product with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -628,7 +584,7 @@ Deletes an existing spot.
 
     ```json
     {
-      "message": "Spot couldn't be found",
+      "message": "Product couldn't be found",
       "statusCode": 404
     }
     ```
@@ -657,27 +613,20 @@ Returns all the reviews written by the current user.
         {
           "id": 1,
           "userId": 1,
-          "spotId": 1,
-          "review": "This was an awesome spot!",
+          "productId": 1,
+          "review": "I wear my new hoodie all the time, so comfortable!",
           "stars": 5,
-          "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36" ,
           "User": {
             "id": 1,
             "firstName": "John",
             "lastName": "Smith"
           },
-          "Spot": {
-            "id": 1,
-            "ownerId": 1,
-            "address": "123 Disney Lane",
-            "city": "San Francisco",
-            "state": "California",
-            "country": "United States of America",
-            "lat": 37.7645358,
-            "lng": -122.4730327,
-            "name": "App Academy",
-            "price": 123,
+          "Product": {
+            "productName": "Nike Hoodie",
+            "price": 70.00,
+            "brand": "Nike",
+            "stockQuantity": 50,
+            "description": "Winter Weather Durable",
             "previewImage": "image url"
           },
           "ReviewImages": [
@@ -691,14 +640,14 @@ Returns all the reviews written by the current user.
     }
     ```
 
-### Get all Reviews by a Spot's id
+### Get all Reviews by a product's id
 
-Returns all the reviews that belong to a spot specified by id.
+Returns all the reviews that belong to a product specified by id.
 
 * Require Authentication: false
 * Request
   * Method: GET
-  * URL: /api/spots/:spotId/reviews
+  * URL: /api/products/:productId/reviews
   * Body: none
 
 * Successful Response
@@ -713,11 +662,9 @@ Returns all the reviews that belong to a spot specified by id.
         {
           "id": 1,
           "userId": 1,
-          "spotId": 1,
-          "review": "This was an awesome spot!",
+          "productId": 1,
+          "review": "I wear my new hoodie all the time, so comfortable!",
           "stars": 5,
-          "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36" ,
           "User": {
             "id": 1,
             "firstName": "John",
@@ -734,7 +681,7 @@ Returns all the reviews that belong to a spot specified by id.
     }
     ```
 
-* Error response: Couldn't find a Spot with the specified id
+* Error response: Couldn't find a product with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -742,27 +689,27 @@ Returns all the reviews that belong to a spot specified by id.
 
     ```json
     {
-      "message": "Spot couldn't be found",
+      "message": "Product couldn't be found",
       "statusCode": 404
     }
     ```
 
-### Create a Review for a Spot based on the Spot's id
+### Create a review for a product based on the product's id
 
-Create and return a new review for a spot specified by id.
+Create and return a new review for a product specified by id.
 
 * Require Authentication: true
 * Request
   * Method: POST
-  * URL: /api/spots/:spotId/reviews
+  * URL: /api/products/:productId/reviews
   * Headers:
     * Content-Type: application/json
   * Body:
 
     ```json
     {
-      "review": "This was an awesome spot!",
-      "stars": 5,
+      "review": "Shoes fit great!",
+      "stars": 5
     }
     ```
 
@@ -776,8 +723,8 @@ Create and return a new review for a spot specified by id.
     {
       "id": 1,
       "userId": 1,
-      "spotId": 1,
-      "review": "This was an awesome spot!",
+      "productId": 2,
+      "review": "Shoes fit great!",
       "stars": 5,
       "createdAt": "2021-11-19 20:39:36",
       "updatedAt": "2021-11-19 20:39:36"
@@ -801,7 +748,7 @@ Create and return a new review for a spot specified by id.
     }
     ```
 
-* Error response: Couldn't find a Spot with the specified id
+* Error response: Couldn't find a product with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -809,12 +756,12 @@ Create and return a new review for a spot specified by id.
 
     ```json
     {
-      "message": "Spot couldn't be found",
+      "message": "Product couldn't be found",
       "statusCode": 404
     }
     ```
 
-* Error response: Review from the current user already exists for the Spot
+* Error response: Review from the current user already exists for the product
   * Status Code: 403
   * Headers:
     * Content-Type: application/json
@@ -822,12 +769,12 @@ Create and return a new review for a spot specified by id.
 
     ```json
     {
-      "message": "User already has a review for this spot",
+      "message": "User already has a review for this product",
       "statusCode": 403
     }
     ```
 
-### Add an Image to a Review based on the Review's id
+### Add an image to a review based on the review's id
 
 Create and return a new image for a review specified by id.
 
@@ -901,8 +848,8 @@ Update and return an existing review.
 
     ```json
     {
-      "review": "This was an awesome spot!",
-      "stars": 5,
+      "review": "Shoes fit perfect!",
+      "stars": 5
     }
     ```
 
@@ -916,8 +863,8 @@ Update and return an existing review.
     {
       "id": 1,
       "userId": 1,
-      "spotId": 1,
-      "review": "This was an awesome spot!",
+      "poductId": 2,
+      "review": "Shoes fit perfect!",
       "stars": 5,
       "createdAt": "2021-11-19 20:39:36",
       "updatedAt": "2021-11-20 10:06:40"
@@ -941,7 +888,7 @@ Update and return an existing review.
     }
     ```
 
-* Error response: Couldn't find a Review with the specified id
+* Error response: Couldn't find a review with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -954,7 +901,7 @@ Update and return an existing review.
     }
     ```
 
-### Delete a Review
+### Delete a review
 
 Delete an existing review.
 
@@ -991,7 +938,7 @@ Delete an existing review.
     }
     ```
 
-## BOOKINGS
+## CART
 
 ### Get all of the Current User's Bookings
 
@@ -1338,15 +1285,15 @@ Delete an existing booking.
 
 ## IMAGES
 
-### Delete a Spot Image
+### Delete a product image
 
-Delete an existing image for a Spot.
+Delete an existing image for a product.
 
 * Require Authentication: true
-* Require proper authorization: Spot must belong to the current user
+* Require proper authorization: Product must belong to the current user
 * Request
   * Method: DELETE
-  * URL: /api/spotImages/:imageId
+  * URL: /api/productImages/:imageId
   * Body: none
 
 * Successful Response
@@ -1362,7 +1309,7 @@ Delete an existing image for a Spot.
     }
     ```
 
-* Error response: Couldn't find a Spot Image with the specified id
+* Error response: Couldn't find a product image with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -1370,14 +1317,14 @@ Delete an existing image for a Spot.
 
     ```json
     {
-      "message": "Spot Image couldn't be found",
+      "message": "Product Image couldn't be found",
       "statusCode": 404
     }
     ```
 
 ### Delete a Review Image
 
-Delete an existing image for a Review.
+Delete an existing image for a review.
 
 * Require Authentication: true
 * Require proper authorization: Review must belong to the current user
@@ -1399,7 +1346,7 @@ Delete an existing image for a Review.
     }
     ```
 
-* Error response: Couldn't find a Review Image with the specified id
+* Error response: Couldn't find a review image with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -1409,78 +1356,5 @@ Delete an existing image for a Review.
     {
       "message": "Review Image couldn't be found",
       "statusCode": 404
-    }
-    ```
-
-## Add Query Filters to Get All Spots
-
-Return spots filtered by query parameters.
-
-* Require Authentication: false
-* Request
-  * Method: GET
-  * URL: /api/spots
-  * Query Parameters
-    * page: integer, minimum: 0, maximum: 10, default: 0
-    * size: integer, minimum: 0, maximum: 20, default: 20
-    * minLat: decimal, optional
-    * maxLat: decimal, optional
-    * minLng: decimal, optional
-    * maxLng: decimal, optional
-    * minPrice: decimal, optional, minimum: 0
-    * maxPrice: decimal, optional, minimum: 0
-  * Body: none
-
-* Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "Spots":[
-        {
-          "id": 1,
-          "ownerId": 1,
-          "address": "123 Disney Lane",
-          "city": "San Francisco",
-          "state": "California",
-          "country": "United States of America",
-          "lat": 37.7645358,
-          "lng": -122.4730327,
-          "name": "App Academy",
-          "description": "Place where web developers are created",
-          "price": 123,
-          "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36",
-          "previewImage": "image url"
-        }
-      ],
-      "page": 2,
-      "size": 25
-    }
-    ```
-
-* Error Response: Query parameter validation errors
-  * Status Code: 400
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Validation Error",
-      "statusCode": 400,
-      "errors": [
-        "Page must be greater than or equal to 0",
-        "Size must be greater than or equal to 0",
-        "Maximum latitude is invalid",
-        "Minimum latitude is invalid",
-        "Maximum longitude is invalid",
-        "Minimum longitude is invalid",
-        "Maximum price must be greater than or equal to 0",
-        "Minimum price must be greater than or equal to 0"
-      ]
     }
     ```
