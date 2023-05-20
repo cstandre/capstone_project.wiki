@@ -964,7 +964,7 @@ Return all the cart items that the current user has selected.
           "userId": 1,
           "CartItems": {
             "id": 1,
-            Product: [
+            "Products": [
               {
                 "id": 1,
                 "productName": "Nike Hoodie",
