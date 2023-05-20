@@ -38,82 +38,88 @@
     * I can log out of my account and be redirected to a page displaying recent FauxTweets.
       * So that I can easily log out to keep my information secure.
 
-## Playlists
+## Products
 
-### Create a Playlist
+### Create a product
 
-* As a logged in user, I want to be able to create a new playlist.
-  * When I'm on the `/playlist` page:
-    * I can create a new playlist.
-      * So that I can share my playlist and favorite songs with my friends.
+* As a logged in user, I want to be able to create a new product.
+  * When I'm on the `/products` page:
+    * I can create a new product.
+      * So that I can sell my products to other users.
 
-### Viewing Playlists
+### Viewing my products
 
-* As a logged-in user, I want to be able to view my collection of playlists.
-  * When I'm on the `/collection/playlists` page:
-    * I can view all the playlists I own.
+* As a logged-in user, I want to be able to view a list of my products in one area.
+  * When I'm on the `/products/my-store` page:
+    * I can view all the products I posted.
 
-* As a logged in user, I want to be able to view a specific playlist and its associated songs and likes.
-  * When I'm on the `/playlists/:playlistId` page:
-    * I can view the details of the playlist, as well as the associated songs and likes.
+* As a logged in user, I want to be able to view a specific product and its associated images, reviews, and review images.
+  * When I'm on the `/products/:productsId` page:
+    * I can view the details of the product, as well as the associated reviews, review images, and product images.
       
 
-### Updating Playlists
+### Updating products
 
-* As a logged in user, I want to be able to edit my playlist by clicking an Edit button associated with the playlist.
-  * When I'm on the `/playlists/:playlistId` pages:
-    * I can click "Edit" to make changes to a playlist I own.
-      * So that I can add and remove songs or change the playlist's name.
+* As a logged in user, I want to be able to edit my products by clicking an edit button associated with the product.
+  * When I'm on the `/products/:productId` pages:
+    * I can click "Edit" to make changes to a product I own.
+      * So that I can edit the name, stock quantity, description, or price. 
 
-### Deleting Playlists
+### Deleting product
 
-* As a logged in user, I want to be able to delete my playlist by clicking a Delete button associated with the playlist.
-  * When I'm on the `/playlists/:playlistId` pages:
-    * I can click "Delete" to permanently delete a playlist I own.
+* As a logged in user, I want to be able to delete my product by clicking a delete button associated with the product.
+  * When I'm on the `/products/:productId` pages:
+    * I can click "Delete" to permanently delete a product I own.
       
-## Albums
+## Reviews
 
-### Create an Album
+### Create an review
 
-* As a logged-in user, I want to be able to create a new album.
-  * When I'm on the `/albums` page:
-    * I can create a new album.
-      * So that I can share my songs with my friends/fans.
+* As a logged-in user, I want to be able to create a new review.
+  * When I'm on the `/products/productId` page:
+      * So that I can share my opinions about the product with other potential buyers.
 
-### Viewing albums
+### Viewing reviews
 
-* As a logged-in user, I want to be able to view my collection of albums.
-  * When I'm on the `/collection/albums` page:
-    * I can view all the albums I own.
+* As a logged-in user, I want to be able to view all of my reviews I've posted in one spot.
+  * When I'm on the `/reviews/current` page:
+    * I can view all the reviews I've posted.      
 
-* As a logged-in user, I want to be able to view a specific album and its associated songs and likes.
-  * When I'm on the `/albums/:albumId` page:
-    * I can view the details of the albums, as well as the associated songs and likes.
-      
+### Updating reviews 
 
-### Updating albums
+* As a logged-in user, I want to be able to edit my reviews by clicking an edit button associated with the review.
+  * When I'm on the `/products/:productId` pages:
+    * I can click "Edit" to make changes to a review I own.
+      * So that I can add/remove review images or change my star rating/review text" 
 
-* As a logged-in user, I want to be able to edit my albums by clicking an Edit button associated with the albums.
-  * When I'm on the `/albums/:albumId` pages:
-    * I can click "Edit" to make changes to an album I own.
-      * So that I can add and remove songs or change the album's name and the year recorded.
+### Deleting reviews
 
-### Deleting albums
+* As a logged in user, I want to be able to delete my reviews by clicking a delete button associated with the review.
+  * When I'm on the `/products/:productId` pages:
+    * I can click "Delete" to permanently delete an review I own.
 
-* As a logged in user, I want to be able to delete my albums by clicking a Delete button associated with the albums.
-  * When I'm on the `/albums/:albumId` pages:
-    * I can click "Delete" to permanently delete an album I own.
+## Cart
 
-## Likes
+### View my cart
 
-### Like a playlist
+* As a logged-in user, I want to be able to view my cart with all my cart items.
+  * When I'm on the `/cart` page:
+    * I can view all the items in my cart. 
 
-* As a logged-in user, I want to be able to like a playlist by clicking a Like button associated with the playlist.
-  * When I'm on the `/playlists/:playlistId` pages:
-    * I can click "Like" to like or unlike a playlist.
+### Add items to my cart
 
-### Follow a user
+* As a logged-in user, I want to be able to add items to my cart.
+  * When I'm on the `products/productId` pages:
+    * I can select a button that will add that item to my cart. 
 
-* As a logged-in user, I want to be able to follow a user by clicking a Follow button associated with the user.
-  * When I'm on the `/users/:userId` pages:
-    * I can click "Follow" to like or unlike a playlist.
+### Update my cart
+
+* As a logged-in user, I want to be able to update the items in my cart.
+  * When I'm on the `/cart` page:
+    * I can update the quantity of any item in my cart.
+
+### Delete items in my cart
+
+* As a logged-in user, I want to be able to delete the items in my cart.
+  * When I'm on the `/cart` page:
+    * I can delete any of the items in my cart. 
