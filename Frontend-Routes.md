@@ -11,62 +11,37 @@ This page displays a log in form
 
 ## `/signup`
 
-This page displays a signup form.
-
 ### Sign up page
+
+This page displays a signup form.
 
 * `GET /signup`
 * `POST /signup`
 
 ## `/`
 
-### Logged in:
-This page displays a side bar with links to the home page, search page, your library, creating a playlist, your liked songs, and your playlists that you've created. The top displays your user information. The body of the page is music that you have recently listened to. 
+### Home Page
 
-### Logged out
-This page displays a side bar with a link to the home page, search page, your library, creating a playlist, and liked songs. Upon clicking a link that requires credentials, the user will be prompted to log in. At the top, there is a nav bar with the option to sign up or log in. The body of the page will display recently created playlists. 
+This page displays top products.
 
 * `GET /`
 
+## `/products`
 
-## `/collection/playlists`
+### Browse Page 
 
-This page displays the users playlists
+This page displays all products. 
 
-* `POST /playlists`
+* `GET /products`
+* `POST /products'
 
-## `/playlists/:playlistId`
+## `/products/:productId`
 
-This page displays individual Playlist with associated Likes, as well as a navigation bar with login/signup or logout buttons.  If the logged in user owns the Playlist, this page also displays an update and delete button.  Logged in users can like the Playlist.
+### Product Detail Page
 
-* `GET /playlists/:playlistId`
-* `POST /playlists/:playlistId/likes`
-* `DELETE /playlists/:playlistId/likes`
+This page displays the details of the product including images, reviews, and review images. 
 
-## `/collection/tracks`
+* `GET /products/productId`
+* `PUT /products/productId`
+* `DELETE /products/productId`
 
-This page displays all the songs a user has produced.
-
-* `GET /songs`
-
-## `/songs/:songId`
-
-A user can add, edit delete and view all of their songs.
-
-* `POST /songs`
-* `PUT /songs/:songId`
-* `DELETE /songs/:songId`
-
-## `/users/:userId`
-
-On another users page a user will be able to view their playlists and users they are following
-
-* `GET /users/:userId`
-* `POST /users/:userId/likes`
-* `DELETE /users/:userId/likes`
-
-## `/search`
-
-A user will be able to search for songs, users, albums and playlists.
-
-* `GET /playlists`
