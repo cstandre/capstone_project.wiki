@@ -1,1 +1,1 @@
-db
+![](https://res.cloudinary.com/djclmc80y/image/upload/v1684612195/amazon_clone_db_schema_ajnhgk.png)
