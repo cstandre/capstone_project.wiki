@@ -3,63 +3,51 @@
     users: {
         1: {
             id: 1,
-            username: "Demo",
+            firstName: "Demo",
+            lastName: "User",
             email: "demo@aa.io"
         }
     },
-    albums: {
+    products: {
         1: {
             id: 1,
-            album_name: "Spotipy Singles",
-            year_recorded: 2023,
-            album_length: "25min 38sec",
-            Songs: [
+            productName: "Nike Hoodie",
+            price: 70.00,
+            brand: "Nike",
+            description: "Great hoodie!"
+            Reviews: [
                 {
                     Id: 1,
-                    song_name: "Whatever",
-                    song_length: "3 min 2 sec",
-                    album_id: 1,
+                    ownerId: 2,
+                    review: "Love it!",
+                    stars: 4,
+                    ReviewImages: [
+                      {
+                        id: 1,
+                        url: "url_will_go_here"
+                     }
+                  ]
                 }
             ],
-            artist_info: {
-                user_id: 1,
-                artist_name: "Artist Name"
+            ProductImages: {
+                id: 1,
+                url: "url_will_go_here",
+                preview: true
             }
         },
     },
-    playlists: {
+    Cart: {
         1: {
             id: 1,
-            playlist_name: "Xyz",
-            owner_id: 1,
-            Songs: [
+            userId: 1,
+            CartItems: [
                 {
                     Id: 1,
-                    song_name: "Whatever",
-                    song_length: "3 min 2 sec",
-                    album_id: 1,
+                    productId: 2,
+                    quantity: 3,
                 }
             ],
-            artist_info: {
-                user_id: 1,
-                username: "ArtistName01"
-            }
         },
-    },
-    likes: {
-        1: {
-            user_id: 1,
-            type: "playlist",
-            like_id: 2
-        },
-        2: {
-            user_id: 1,
-            type: "user",
-            like_id: 3
-        }
-    },
-    music_player: {
-        unknown: "mystery"
     },
 }
 ```
