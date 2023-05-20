@@ -45,3 +45,12 @@ This page displays the details of the product including images, reviews, and rev
 * `PUT /products/productId`
 * `DELETE /products/productId`
 
+## `/cart'
+
+### Cart Detail Page 
+
+This page will show all of the cart items in a cart. 
+
+* `GET /cart`
+* `PUT /cart`
+* `DELETE /cart`
