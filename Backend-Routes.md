@@ -940,14 +940,14 @@ Delete an existing review.
 
 ## CART
 
-### Get all of the Current User's Bookings
+### Get all of the Current User's cart items
 
-Return all the bookings that the current user has made.
+Return all the cart items that the current user has selected.
 
 * Require Authentication: true
 * Request
   * Method: GET
-  * URL: /api/bookings/current
+  * URL: /api/cart
   * Body: none
 
 * Successful Response
@@ -958,26 +958,31 @@ Return all the bookings that the current user has made.
 
     ```json
     {
-      "Bookings": [
+      "Cart": [
         {
           "id": 1,
-          "spotId": 1,
-          "Spot": {
+          "userId": 1,
+          "CartItems": {
             "id": 1,
-            "ownerId": 1,
-            "address": "123 Disney Lane",
-            "city": "San Francisco",
-            "state": "California",
-            "country": "United States of America",
-            "lat": 37.7645358,
-            "lng": -122.4730327,
-            "name": "App Academy",
-            "price": 123,
-            "previewImage": "image url"
+            Product: [
+              {
+                "id": 1,
+                "productName": "Nike Hoodie",
+                "price": 70.00,
+                "brand": "Nike",
+                "stockQuantity": 50,
+                "description": "Good for outdoors"
+             }
+            ],
+            "qauntity": 3,
+            "ProductImages": [
+               {
+                 "id": 1,
+                 "url": "url_will_go_here",
+                 "preview": "true"
+              }
+            ]
           },
-          "userId": 2,
-          "startDate": "2021-11-19",
-          "endDate": "2021-11-20",
           "createdAt": "2021-11-19 20:39:36",
           "updatedAt": "2021-11-19 20:39:36"
         }
@@ -985,89 +990,20 @@ Return all the bookings that the current user has made.
     }
     ```
 
-### Get all Bookings for a Spot based on the Spot's id
+### Add cart items to your cart
 
-Return all the bookings for a spot specified by id.
-
-* Require Authentication: true
-* Request
-  * Method: GET
-  * URL: /api/spots/:spotId/bookings
-  * Body: none
-
-* Successful Response: If you ARE NOT the owner of the spot.
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "Bookings": [
-        {
-          "spotId": 1,
-          "startDate": "2021-11-19",
-          "endDate": "2021-11-20"
-        }
-      ]
-    }
-    ```
-
-* Successful Response: If you ARE the owner of the spot.
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "Bookings": [
-        {
-          "User": {
-            "id": 2,
-            "firstName": "John",
-            "lastName": "Smith"
-          },
-          "id": 1,
-          "spotId": 1,
-          "userId": 2,
-          "startDate": "2021-11-19",
-          "endDate": "2021-11-20",
-          "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36"
-        }
-      ]
-    }
-    ```
-
-* Error response: Couldn't find a Spot with the specified id
-  * Status Code: 404
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Spot couldn't be found",
-      "statusCode": 404
-    }
-    ```
-
-### Create a Booking from a Spot based on the Spot's id
-
-Create and return a new booking from a spot specified by id.
+Add product to cart and return cart.
 
 * Require Authentication: true
-* Require proper authorization: Spot must NOT belong to the current user
+* Require proper authorization: Product must NOT belong to the current user
 * Request
   * Method: POST
-  * URL: /api/spots/:spotId/bookings
+  * URL: /api/products/:productId/cart
   * Body:
 
     ```json
     {
-      "startDate": "2021-11-19",
-      "endDate": "2021-11-20"
+      "quantity": 3
     }
     ```
 
@@ -1080,10 +1016,8 @@ Create and return a new booking from a spot specified by id.
     ```json
     {
       "id": 1,
-      "spotId": 1,
-      "userId": 2,
-      "startDate": "2021-11-19",
-      "endDate": "2021-11-20",
+      "productId": 1,
+      "quanity": 3,
       "createdAt": "2021-11-19 20:39:36",
       "updatedAt": "2021-11-19 20:39:36"
     }
@@ -1100,12 +1034,12 @@ Create and return a new booking from a spot specified by id.
       "message": "Validation error",
       "statusCode": 400,
       "errors": [
-        "endDate cannot be on or before startDate"
+        "Quantity cannot be less than 0"
       ]
     }
     ```
 
-* Error response: Couldn't find a Spot with the specified id
+* Error response: Couldn't find a product with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -1113,12 +1047,12 @@ Create and return a new booking from a spot specified by id.
 
     ```json
     {
-      "message": "Spot couldn't be found",
+      "message": "Product couldn't be found",
       "statusCode": 404
     }
     ```
 
-* Error response: Booking conflict
+* Error response: Quantity conflict
   * Status Code: 403
   * Headers:
     * Content-Type: application/json
@@ -1126,32 +1060,30 @@ Create and return a new booking from a spot specified by id.
 
     ```json
     {
-      "message": "Sorry, this spot is already booked for the specified dates",
+      "message": "Sorry, this product is low in stock and your requested quantity amount is too high",
       "statusCode": 403,
       "errors": [
-        "Start date conflicts with an existing booking",
-        "End date conflicts with an existing booking"
+        "Product is low in stock"
       ]
     }
     ```
 
-### Edit a Booking
+### Edit a cart item
 
-Update and return an existing booking.
+Update and return an existing cart item.
 
 * Require Authentication: true
-* Require proper authorization: Booking must belong to the current user
+* Require proper authorization: cart item must belong to the current user
 * Request
   * Method: PUT
-  * URL: /api/bookings/:bookingId
+  * URL: /api/cart/:itemId
   * Headers:
     * Content-Type: application/json
   * Body:
 
     ```json
     {
-      "startDate": "2021-11-19",
-      "endDate": "2021-11-20"
+      "quantity": 2
     }
     ```
 
@@ -1164,12 +1096,10 @@ Update and return an existing booking.
     ```json
     {
       "id": 1,
-      "spotId": 1,
-      "userId": 2,
-      "startDate": "2021-11-19",
-      "endDate": "2021-11-20",
+      "productId": 1,
+      "quanity": 2,
       "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-20 10:06:40"
+      "updatedAt": "2021-11-19 20:39:36"
     }
     ```
 
@@ -1184,12 +1114,12 @@ Update and return an existing booking.
       "message": "Validation error",
       "statusCode": 400,
       "errors": [
-        "endDate cannot come before startDate"
+        "Quantity cannot be lower than 0"
       ]
     }
     ```
 
-* Error response: Couldn't find a Booking with the specified id
+* Error response: Couldn't find a cart item with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -1197,12 +1127,12 @@ Update and return an existing booking.
 
     ```json
     {
-      "message": "Booking couldn't be found",
+      "message": "Product couldn't be found",
       "statusCode": 404
     }
     ```
 
-* Error response: Can't edit a booking that's past the end date
+* Error response: Quantity conflict
   * Status Code: 403
   * Headers:
     * Content-Type: application/json
@@ -1210,38 +1140,23 @@ Update and return an existing booking.
 
     ```json
     {
-      "message": "Past bookings can't be modified",
-      "statusCode": 403
-    }
-    ```
-
-* Error response: Booking conflict
-  * Status Code: 403
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Sorry, this spot is already booked for the specified dates",
+      "message": "Sorry, this product is low in stock and your quantity request is too high.",
       "statusCode": 403,
       "errors": [
-        "Start date conflicts with an existing booking",
-        "End date conflicts with an existing booking"
+        "Product is low in stock",
       ]
     }
     ```
 
-### Delete a Booking
+### Delete a cart item
 
-Delete an existing booking.
+Delete an existing cart item.
 
 * Require Authentication: true
-* Require proper authorization: Booking must belong to the current user or the
-  Spot must belong to the current user
+* Require proper authorization: cart item must belong to the current user
 * Request
   * Method: DELETE
-  * URL: /api/bookings/:bookingId
+  * URL: /api/cart/:itemId
   * Body: none
 
 * Successful Response
@@ -1257,7 +1172,7 @@ Delete an existing booking.
     }
     ```
 
-* Error response: Couldn't find a Booking with the specified id
+* Error response: Couldn't find an item with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -1265,21 +1180,8 @@ Delete an existing booking.
 
     ```json
     {
-      "message": "Booking couldn't be found",
+      "message": "Product couldn't be found",
       "statusCode": 404
-    }
-    ```
-
-* Error response: Bookings that have been started can't be deleted
-  * Status Code: 403
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Bookings that have been started can't be deleted",
-      "statusCode": 403
     }
     ```
 
