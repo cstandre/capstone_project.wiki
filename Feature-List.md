@@ -1,6 +1,6 @@
 # MVP List
 
-Spotipy, a Spotify clone, is a website for users to listen to music, search for new music and artists to listen to and create/ view custom playlists.
+Amazon-app, an Amazon clone, is a website for users to buy and sell products. 
 
 ## 0. New account creation, log in, log out, and guest/demo login
 
@@ -10,33 +10,25 @@ Spotipy, a Spotify clone, is a website for users to listen to music, search for 
 * Logged in users are directed to their profile page which displays their playlists.
 * Logged out users are directed to a page displaying most added songs and recently created playlists.
 
-## 1. Albums
+## 1. Products
 
-* Logged in users can add albums.
-* Logged in users can update and delete their own albums.
-* All users can view a sampling of the most an artists alumbs.
+* Logged in users can add products.
+* Logged in users can update and delete their own products.
+* All users can view all products and product details.
 
-## 2. Playlists
+## 2. Cart
 
-* Logged in users can create playlists.
-* Logged in users can edit and delete their own playlists.
-* All users can view a sampling of the most recent playlists.
+* Logged in users can view their cart.
+* Logged in users can add, update or remove products in their own cart.
 
-## 3. Like
+## 3. Reviews
 
-* Logged in users can like playlists or users.
-* Logged in users can delete their own likes.
-* All users can see how many users have liked a playlist or user.
+* Logged in users can review products that are not their own.
+* Logged in users can edit and remove their own reviews.
+* All users can see how many reviews a product has and the review details.
 
-## 4. Music player
+## 4. Search
 
-* Logged in users can listen to playlists while moving through app.
-
-## 5. Search
-
-* All users can search for a song, album, artist or playlist.
+* All users can search for products
 
 ## 6. Bonus Features
-
-* Logged in users can select shuffle which will randomly play the songs in a playlist.
-* Users can view the explore page which will show songs and artists selected randomly or based on popularity.
