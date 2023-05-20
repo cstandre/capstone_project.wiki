@@ -1,12 +1,10 @@
 ```javascript
 {
     users: {
-        1: {
-            id: 1,
-            firstName: "Demo",
-            lastName: "User",
-            email: "demo@aa.io"
-        }
+      id: 1,
+      firstName: "Demo",
+      lastName: "User",
+      email: "demo@aa.io"
     },
     products: {
         1: {
@@ -37,17 +35,17 @@
         },
     },
     Cart: {
-        1: {
-            id: 1,
-            userId: 1,
-            CartItems: [
-                {
-                    Id: 1,
-                    productId: 2,
-                    quantity: 3,
-                }
-            ],
-        },
+      {
+        id: 1,
+        userId: 1,
+        CartItems: [
+          {
+            Id: 1,
+            productId: 2,
+            quantity: 3,
+          }
+         ],
+      },
     },
 }
 ```
