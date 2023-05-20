@@ -33,7 +33,7 @@ This page displays top products.
 This page displays all products. 
 
 * `GET /products`
-* `POST /products'
+* `POST /products`
 
 ## `/products/:productId`
 
