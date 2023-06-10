@@ -57,9 +57,10 @@ Returns the information about the current user that is logged in.
     {
       "user": {
         "id": 1,
-        "firstName": "John",
-        "lastName": "Smith",
-        "email": "john.smith@gmail.com"
+        "username": "johnsmith01"
+        "email": "john.smith@gmail.com",
+        "city": "Gladstone",
+        "zip": "97027"
       }
     }
     ```
@@ -106,9 +107,10 @@ information.
     {
       "user": {
         "id": 1,
-        "firstName": "John",
-        "lastName": "Smith",
+        "username": "johnsmith01"
         "email": "john.smith@gmail.com",
+        "city": "Gladstone",
+        "zip": "97027"
         "token": ""
       }
     }
@@ -159,9 +161,14 @@ user's information.
 
     ```json
     {
-      "firstName": "John",
-      "lastName": "Smith",
+      "first_name": "John",
+      "last_name": "Smith",
+      "username": "JohnSmith01"m
       "email": "john.smith@gmail.com",
+      "street_address": "123 Test Ave",
+      "city": "Gladstone",
+      "state": "OR",
+      "zip": "97027",
       "password": "secret password"
     }
     ```
@@ -176,9 +183,10 @@ user's information.
     {
       "user": {
         "id": 1,
-        "firstName": "John",
-        "lastName": "Smith",
+        "username": "johnsmith01"
         "email": "john.smith@gmail.com",
+        "city": "Gladstone",
+        "zip": "97027"
         "token": ""
       }
     }
@@ -195,7 +203,8 @@ user's information.
       "message": "User already exists",
       "statusCode": 403,
       "errors": [
-        "User with that email already exists"
+        "User with that email already exists",
+        "User with that username already exists"
       ]
     }
     ```
@@ -213,7 +222,12 @@ user's information.
       "errors": [
         "Invalid email",
         "First Name is required",
-        "Last Name is required"
+        "Last Name is required",
+        "Username is required",
+        "Street Address is required",
+        "City is required",
+        "State is required",
+        "Zip is required"
       ]
     }
     ```
@@ -241,17 +255,26 @@ Returns all the products.
       "Products": [
         {
           "id": 1,
-          "ownerId": 1,
-          "productName": "Nike Hoodie",
+          "owner_id": 1,
+          "product_name": "Nike Hoodie",
           "price": 70.00,
           "brand": "Nike",
-          "stockQuantity": 50,
+          "stock_quantity": 50,
           "description": "Winter Weather Durable",
-          "Reviews": [
+          "preview_image": [
              {
                "id": 1,
-               "userId": 2,
-               "review": "Super warm!",
+               "image": "imageurl"
+               "is_preview": true,
+             }
+          ],
+          "reviews": [
+             {
+               "id": 1,
+               "owner_name": John,
+               "header": "Super warm!",
+               "review": "I bought this about a year ago, wear it all the time and it's still holding it's value! If you're unsure about purchasing this 
+                          product, just do it!",
                "stars": 5
              }
           ],
@@ -283,17 +306,19 @@ Returns all the products owned (created) by the current user.
       "Products": [
         {
           "id": 1,
-          "ownerId": 1,
-          "productName": "Nike Hoodie",
+          "owner_id": 1,
+          "product_name": "Nike Hoodie",
           "price": 70.00,
           "brand": "Nike",
-          "stockQuantity": 50,
+          "stock_quantity": 50,
           "description": "Winter Weather Durable",
           "Reviews": [
              {
                "id": 1,
-               "userId": 2,
-               "review": "Super warm!",
+               "owner_name": John,
+               "header": "Super warm!",
+               "review": "I bought this about a year ago, wear it all the time and it's still holding it's value! If you're unsure about purchasing this 
+                          product, just do it!",
                "stars": 5
              }
           ],
@@ -323,32 +348,34 @@ Returns the details of a product specified by its id.
     ```json
     {
       "id": 1,
-      "ownerId": 1,
-      "productName": "Nike Hoodie",
+      "owner_id": 1,
+      "product_name": "Nike Hoodie",
       "price": 70.00,
       "brand": "Nike",
-      "stockQuantity": 50,
+      "stock_quantity": 50,
       "description": "Winter Weather Durable",
-      "Reviews": [
+      "product_images": [
          {
            "id": 1,
-           "userId": 2,
-           "review": "Super warm!",
-           "stars": 5
+           "image": "image_url",
+           "is_preview": true,
+         },
+         {
+           "id": 1,
+           "image": "image_url",
+           "is_preview": false,
          }
       ],
-      "ProductImages": [
+      "reviews": [
         {
           "id": 1,
-          "url": "image url",
-          "preview": true
+          "owner_name": John,
+          "header": "Super warm!",
+          "review": "I bought this about a year ago, wear it all the time and it's still holding it's value! If you're unsure about purchasing this 
+                     product, just do it!",
+          "stars": 5
         }
       ],
-      "Owner": {
-        "id": 1,
-        "firstName": "John",
-        "lastName": "Smith"
-      }
     }
     ```
 
@@ -379,10 +406,10 @@ Creates and returns a new product.
 
     ```json
     {
-      "productName": "Running Shoes",
+      "product_name": "Running Shoes",
       "price": 120.00,
       "brand": "Nike",
-      "stockQuantity": 200,
+      "stock_quantity": 200,
       "description": "Will make you a better runner"
     }
     ```
@@ -396,14 +423,14 @@ Creates and returns a new product.
     ```json
     {
       "id": 1,
-      "ownerId": 1,
-      "productName": "Running Shoes",
-      "price": 120.00,
+      "owner_id": 1,
+      "product_name": "Nike Hoodie",
+      "price": 70.00,
       "brand": "Nike",
-      "stockQuantity": 200,
-      "description": "Will make you a better runner",
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-19 20:39:36"
+      "stock_quantity": 200,
+      "description": "Winter Weather Durable",
+      "product_images": [],
+      "reviews": [],
     }
     ```
 
@@ -435,15 +462,15 @@ Create and return a new image for a product specified by id.
 * Require proper authorization: Product must belong to the current user
 * Request
   * Method: POST
-  * URL: /api/products/:productId/images
+  * URL: /api/images/:productId
   * Headers:
     * Content-Type: application/json
   * Body:
 
     ```json
     {
-      "url": "image url",
-      "preview": true
+      "image": "image url",
+      "is_preview": true
     }
     ```
 
@@ -456,8 +483,8 @@ Create and return a new image for a product specified by id.
     ```json
     {
       "id": 1,
-      "url": "image url",
-      "preview": true
+      "images": "image url",
+      "is_preview": true
     }
     ```
 
@@ -490,11 +517,11 @@ Updates and returns an existing product.
     ```json
     {
       "id": 1,
-      "ownerId": 1,
-      "productName": "Running Shoes",
+      "owner_id": 1,
+      "product_name": "Running Shoes",
       "price": 120.00,
       "brand": "Nike",
-      "stockQuantity": 100,
+      "stock_quantity": 100,
       "description": "Will make you a better runner"
     }
     ```
@@ -508,14 +535,14 @@ Updates and returns an existing product.
     ```json
     {
       "id": 1,
-      "ownerId": 1,
-      "productName": "Running Shoes",
-      "price": 120.00,
+      "owner_id": 1,
+      "product_name": "Nike Hoodie",
+      "price": 70.00,
       "brand": "Nike",
-      "stockQuantity": 100,
-      "description": "Will make you a better runner",
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-20 10:06:40"
+      "stock_quantity": 100,
+      "description": "Winter Weather Durable",
+      "product_images": [],
+      "reviews": [],
     }
     ```
 
@@ -958,31 +985,54 @@ Return all the cart items that the current user has selected.
 
     ```json
     {
-      "Cart": [
+      "CartItems": [
         {
           "id": 1,
-          "userId": 1,
-          "CartItems": {
-            "id": 1,
-            "Products": [
+          "Products": [
               {
                 "id": 1,
-                "productName": "Nike Hoodie",
+                "owner_id": 1,
+                "product_name": "Nike Hoodie",
                 "price": 70.00,
                 "brand": "Nike",
-                "stockQuantity": 50,
+                "stock_quantity": 50,
                 "description": "Good for outdoors"
+                "preview_image" {[
+                  "id": 1,
+                  "image": "image_url",
+                  "is_preview": True
+               ]},
+               "product_images": {[
+                {
+                  "id": 2,
+                  "image": "image_url",
+                  "is_preview": False
+                },
+                {
+                  "id": 3,
+                  "image": "image_url",
+                  "is_preview": False
+                }
+              ]},
+              "reviews": {[
+                {
+                  "id": 1,
+                  "owner_name": "Jane",
+                  "header": "Perfect Fit",
+                  "review": "This product is true to size."
+                  "stars": 4,
+                  "review_images": {[
+                   {
+                     "id": 1,
+                     "image": "image_url"
+                     "review_id" 1
+                   }
+                 ]}
+                }
+              ]},
              }
             ],
-            "qauntity": 3,
-            "ProductImages": [
-               {
-                 "id": 1,
-                 "url": "url_will_go_here",
-                 "preview": "true"
-              }
-            ]
-          },
+          "qauntity": 3,
           "createdAt": "2021-11-19 20:39:36",
           "updatedAt": "2021-11-19 20:39:36"
         }
@@ -1015,11 +1065,58 @@ Add product to cart and return cart.
 
     ```json
     {
-      "id": 1,
-      "productId": 1,
-      "quanity": 3,
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-19 20:39:36"
+      "CartItems": [
+        {
+          "id": 1,
+          "Products": [
+              {
+                "id": 1,
+                "owner_id": 1,
+                "product_name": "Nike Hoodie",
+                "price": 70.00,
+                "brand": "Nike",
+                "stock_quantity": 50,
+                "description": "Good for outdoors"
+                "preview_image" {[
+                  "id": 1,
+                  "image": "image_url",
+                  "is_preview": True
+               ]},
+               "product_images": {[
+                {
+                  "id": 2,
+                  "image": "image_url",
+                  "is_preview": False
+                },
+                {
+                  "id": 3,
+                  "image": "image_url",
+                  "is_preview": False
+                }
+              ]},
+              "reviews": {[
+                {
+                  "id": 1,
+                  "owner_name": "Jane",
+                  "header": "Perfect Fit",
+                  "review": "This product is true to size."
+                  "stars": 4,
+                  "review_images": {[
+                   {
+                     "id": 1,
+                     "image": "image_url"
+                     "review_id" 1
+                   }
+                 ]}
+                }
+              ]},
+             }
+            ],
+          "qauntity": 3,
+          "createdAt": "2021-11-19 20:39:36",
+          "updatedAt": "2021-11-19 20:39:36"
+        }
+      ]
     }
     ```
 
@@ -1095,11 +1192,58 @@ Update and return an existing cart item.
 
     ```json
     {
-      "id": 1,
-      "productId": 1,
-      "quanity": 2,
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-19 20:39:36"
+      "CartItems": [
+        {
+          "id": 1,
+          "Products": [
+              {
+                "id": 1,
+                "owner_id": 1,
+                "product_name": "Nike Hoodie",
+                "price": 70.00,
+                "brand": "Nike",
+                "stock_quantity": 50,
+                "description": "Good for outdoors"
+                "preview_image" {[
+                  "id": 1,
+                  "image": "image_url",
+                  "is_preview": True
+               ]},
+               "product_images": {[
+                {
+                  "id": 2,
+                  "image": "image_url",
+                  "is_preview": False
+                },
+                {
+                  "id": 3,
+                  "image": "image_url",
+                  "is_preview": False
+                }
+              ]},
+              "reviews": {[
+                {
+                  "id": 1,
+                  "owner_name": "Jane",
+                  "header": "Perfect Fit",
+                  "review": "This product is true to size."
+                  "stars": 4,
+                  "review_images": {[
+                   {
+                     "id": 1,
+                     "image": "image_url"
+                     "review_id" 1
+                   }
+                 ]}
+                }
+              ]},
+             }
+            ],
+          "qauntity": 2,
+          "createdAt": "2021-11-19 20:39:36",
+          "updatedAt": "2021-11-19 20:39:36"
+        }
+      ]
     }
     ```
 
