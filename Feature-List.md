@@ -6,9 +6,9 @@ Amazon-app, an Amazon clone, is a website for users to buy and sell products.
 
 * Users can sign up, log in, and log out.
 * Users can use a demo log in to try the site.
-* Users can't use certain features without logging in (such as liking content and creating playlists, music player).
-* Logged in users are directed to their profile page which displays their playlists.
-* Logged out users are directed to a page displaying most added songs and recently created playlists.
+* Users can't use certain features without logging in (such as adding products to their cart or adding an item to sell).
+* Logged in users are redirected back to the home page which displays an image slider banner and 5 products that they can add to their cart or click to view details.
+* Logged out users are directed to the main page where they can view 5 products. They can select a product for more details but cannot add to cart.
 
 ## 1. Products
 
@@ -20,6 +20,7 @@ Amazon-app, an Amazon clone, is a website for users to buy and sell products.
 
 * Logged in users can view their cart.
 * Logged in users can add, update or remove products in their own cart.
+* Logged out users can view their cart, which will be empty. They cannot add, update, or remove products from that cart. 
 
 ## 3. Reviews
 
