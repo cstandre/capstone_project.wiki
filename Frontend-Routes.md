@@ -6,7 +6,6 @@
 
 This page displays a log in form
 
-* `GET /login`
 * `POST /login`
 
 ## `/signup`
@@ -15,14 +14,13 @@ This page displays a log in form
 
 This page displays a signup form.
 
-* `GET /signup`
 * `POST /signup`
 
 ## `/`
 
 ### Home Page
 
-This page displays top products.
+This page displays an image slider and 5 products.
 
 * `GET /`
 
