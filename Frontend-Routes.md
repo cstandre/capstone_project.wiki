@@ -24,14 +24,13 @@ This page displays an image slider and 5 products.
 
 * `GET /`
 
-## `/products`
+## `/products/create`
 
-### Browse Page 
+### Add a product to seell 
 
-This page displays all products. 
+This page displays a from to create a product. 
 
-* `GET /products`
-* `POST /products`
+* `POST /products/create`
 
 ## `/products/:productId`
 
@@ -40,8 +39,15 @@ This page displays all products.
 This page displays the details of the product including images, reviews, and review images. 
 
 * `GET /products/productId`
-* `PUT /products/productId`
 * `DELETE /products/productId`
+
+## `/prodcuts/:productId/edit`
+
+### Edit product Page 
+
+This page displays the same form to create a product but already has the values of the product. You can make your edits and save. 
+
+* `PUT /products/productId`
 
 ## `/cart`
 
