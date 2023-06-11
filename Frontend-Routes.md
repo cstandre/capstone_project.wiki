@@ -49,6 +49,12 @@ This page displays the same form to create a product but already has the values 
 
 * `PUT /products/productId`
 
+## `/products/user_store`
+
+### View all current uses products
+
+* `GET /products/user-cart`
+
 ## `/cart`
 
 ### Cart Detail Page 
