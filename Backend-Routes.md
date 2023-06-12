@@ -110,7 +110,7 @@ information.
         "username": "johnsmith01",
         "email": "john.smith@gmail.com",
         "city": "Gladstone",
-        "zip": "97027"
+        "zip": "97027",
         "token": ""
       }
     }
@@ -186,7 +186,7 @@ user's information.
         "username": "johnsmith01"
         "email": "john.smith@gmail.com",
         "city": "Gladstone",
-        "zip": "97027"
+        "zip": "97027",
         "token": ""
       }
     }
@@ -369,9 +369,9 @@ Returns the details of a product specified by its id.
       "reviews": [
         {
           "id": 1,
-          "owner_name": John,
+          "owner_name": "John",
           "header": "Super warm!",
-          "review": "I bought this about a year ago, wear it all the time and it's still holding it's value! If you're unsure about purchasing this 
+          "review": "I bought this about a year ago, wear it all the time and it's still holding its value! If you're unsure about purchasing this 
                      product, just do it!",
           "stars": 5
         }
@@ -410,7 +410,7 @@ Creates and returns a new product.
       "price": 120.00,
       "brand": "Nike",
       "stock_quantity": 200,
-      "description": "Will make you a better runner"
+      "description": "Will make you a better runner."
     }
     ```
 
@@ -469,8 +469,8 @@ Create and return a new image for a product specified by id.
 
     ```json
     {
-      "image": "image url",
-      "is_preview": true
+      "image": "image_url",
+      "is_preview": "True"
     }
     ```
 
@@ -483,8 +483,8 @@ Create and return a new image for a product specified by id.
     ```json
     {
       "id": 1,
-      "images": "image url",
-      "is_preview": true
+      "images": "image_url",
+      "is_preview": "True"
     }
     ```
 
@@ -516,13 +516,12 @@ Updates and returns an existing product.
 
     ```json
     {
-      "id": 1,
       "owner_id": 1,
       "product_name": "Running Shoes",
       "price": 120.00,
       "brand": "Nike",
       "stock_quantity": 100,
-      "description": "Will make you a better runner"
+      "description": "Will make you a better runner."
     }
     ```
 
