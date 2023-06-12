@@ -57,7 +57,7 @@ Returns the information about the current user that is logged in.
     {
       "user": {
         "id": 1,
-        "username": "johnsmith01"
+        "username": "johnsmith01",
         "email": "john.smith@gmail.com",
         "city": "Gladstone",
         "zip": "97027"
@@ -107,7 +107,7 @@ information.
     {
       "user": {
         "id": 1,
-        "username": "johnsmith01"
+        "username": "johnsmith01",
         "email": "john.smith@gmail.com",
         "city": "Gladstone",
         "zip": "97027"
@@ -163,7 +163,7 @@ user's information.
     {
       "first_name": "John",
       "last_name": "Smith",
-      "username": "JohnSmith01"m
+      "username": "JohnSmith01",
       "email": "john.smith@gmail.com",
       "street_address": "123 Test Ave",
       "city": "Gladstone",
