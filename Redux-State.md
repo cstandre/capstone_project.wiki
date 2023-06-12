@@ -2,7 +2,7 @@
 {
     ssession: {
       id: 1,
-      username: "DemoUser"
+      username: "DemoUser",
       first_name: "Demo",
       last_name: "User",
       email: "demo@aa.io",
