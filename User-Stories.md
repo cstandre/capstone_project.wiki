@@ -32,14 +32,14 @@
 -   As a logged-in user, I want a readily accessible logout button on the navigation bar for convenient account logout.
     -   While browsing any page on the site:
         -   I can log out of my account by clicking the logout button, which should be prominently displayed in the navigation bar.
-        -   Upon logging out, I expect to be redirected to a page showing recent FauxTweets, ensuring the security of my information.
+        -   Upon logging out, I expect to be redirected to the main page, ensuring the security of my information.
 
 ## Product Management
 
 ### Product Creation
 
 -   As a logged-in user, I want the ability to easily create new products for selling.
-    -   When I navigate to the `/products` page:
+    -   When I navigate to the `/products/create` page:
         -   I should find a straightforward process to create a new product.
     -   This feature allows me to conveniently sell my products to other users.
 
@@ -57,14 +57,14 @@
 ### Product Updates
 
 -   As a logged-in user, I want to easily edit my products by clicking an associated edit button.
-    -   When I browse the `/products/:productId` pages:
+    -   When I browse the `/products/my-store` pages:
         -   I expect to find an intuitive "Edit" button that allows me to modify the details of a product I own.
     -   This feature enables me to conveniently update the product's name, stock quantity, description, or price.
 
 ### Product Deletion
 
 -   As a logged-in user, I want a simple way to delete my products by clicking a dedicated delete button.
-    -   When I navigate to the `/products/:productId` pages:
+    -   When I navigate to the `/products/my-store` pages:
         -   I expect to find a "Delete" button that enables me to permanently remove a product I own.
 
 ## Review Management
