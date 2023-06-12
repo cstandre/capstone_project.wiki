@@ -26,7 +26,7 @@ This page displays an image slider and 5 products.
 
 ## `/products/create`
 
-### Add a product to seell 
+### Add a product to sell 
 
 This page displays a from to create a product. 
 
