@@ -1,5 +1,3 @@
-# User Stories
-
 ## User Management
 
 ### User Registration
