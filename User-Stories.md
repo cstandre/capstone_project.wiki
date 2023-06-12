@@ -22,8 +22,8 @@
 
 ### Demo User Access
 
--   As an unregistered user, I desire a user-friendly and prominent button on both the `/signup` and `/login` pages that allows me to explore the site as a guest without signing up or logging in.
-    -   When I visit either the `/signup` or `/login` pages:
+-   As an unregistered user, I desire a user-friendly and prominent button on the `/login` page that allows me to explore the site as a guest without signing up or logging in.
+    -   When I visit the `/login` page:
         -   I should easily find a "Demo User" button that enables me to log in and access the site's features like a regular user.
     -   This feature enables me to conveniently test the website's functionality without the need to create an account or provide credentials.
 
