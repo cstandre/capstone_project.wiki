@@ -1,125 +1,123 @@
 # User Stories
 
-## Users
+## User Management
 
-### Sign Up
+### User Registration
 
-* As an unregistered and unauthorized user, I want to be able to sign up for the website via a sign-up form.
-  * When I'm on the `/signup` page:
-    * I would like to be able to enter my email, username, and preferred password on a clearly laid out form.
-    * I would like the website to log me in upon successful completion of the sign-up form.
-      * So that I can seamlessly access the site's functionality
-  * When I enter invalid data on the sign-up form:
-    * I would like the website to inform me of the validations I failed to pass, and repopulate the form with my valid entries (except my password).
-    * So that I can try again without needing to refill forms I entered valid data into.
+-   As an unregistered user, I desire a seamless sign-up process to access the website's features.
+    -   When I navigate to the `/signup` page:
+        -   I expect a well-designed sign-up form where I can provide my email, username, and preferred password.
+        -   Upon successful completion of the sign-up form, I anticipate automatic login functionality to access the site seamlessly.
+    -   If I enter invalid data on the sign-up form:
+        -   I expect the website to display informative validation messages highlighting the errors I made.
+        -   Additionally, I appreciate the convenience of having my valid entries (except the password) retained in the form for my ease of correction.
 
-### Log in
+### User Login
 
-* As a registered and unauthorized user, I want to be able to log in to the website via a log-in form.
-  * When I'm on the `/login` page:
-    * I would like to be able to enter my email and password on a clearly laid out form.
-    * I would like the website to log me in upon successful completion of the lob-up form.
-      * So that I can seamlessly access the site's functionality
-  * When I enter invalid data on the log-up form:
-    * I would like the website to inform me of the validations I failed to pass, and repopulate the form with my valid entries (except my password).
-      * So that I can try again without needing to refill forms I entered valid data into.
+-   As a registered user who is not logged in, I want a straightforward login process.
+    -   When I visit the `/login` page:
+        -   I expect a well-structured login form where I can enter my email and password securely.
+        -   Upon successful completion of the login form, I anticipate being logged in instantly to access the website's functionality seamlessly.
+    -   If I enter invalid data on the login form:
+        -   I expect the website to provide clear validation messages indicating the specific errors I made.
+        -   Additionally, I appreciate the convenience of having my valid entries retained in the form (except the password) for easier correction.
 
-### Demo User
+### Demo User Access
 
-* As an unregistered and unauthorized user, I would like an easy to find and clear button on both the `/signup` and `/login` pages to allow me to visit the site as a guest without signing up or logging in.
-  * When I'm on either the `/signup` or `/login` pages:
-    * I can click on a Demo User button to log me in and allow me access as a normal user.
-      * So that I can test the site's features and functionality without needing to stop and enter credentials.
+-   As an unregistered user, I desire a user-friendly and prominent button on both the `/signup` and `/login` pages that allows me to explore the site as a guest without signing up or logging in.
+    -   When I visit either the `/signup` or `/login` pages:
+        -   I should easily find a "Demo User" button that enables me to log in and access the site's features like a regular user.
+    -   This feature enables me to conveniently test the website's functionality without the need to create an account or provide credentials.
 
-### Log Out
+### User Logout
 
-* As a logged in user, I want to log out via an easy to find log out button on the navigation bar.
-  * While on any page of the site:
-    * I can log out of my account and be redirected to a page displaying recent FauxTweets.
-      * So that I can easily log out to keep my information secure.
+-   As a logged-in user, I want a readily accessible logout button on the navigation bar for convenient account logout.
+    -   While browsing any page on the site:
+        -   I can log out of my account by clicking the logout button, which should be prominently displayed in the navigation bar.
+        -   Upon logging out, I expect to be redirected to a page showing recent FauxTweets, ensuring the security of my information.
 
-## Products
+## Product Management
 
-### Create a product
+### Product Creation
 
-* As a logged in user, I want to be able to create a new product.
-  * When I'm on the `/products` page:
-    * I can create a new product.
-      * So that I can sell my products to other users.
+-   As a logged-in user, I want the ability to easily create new products for selling.
+    -   When I navigate to the `/products` page:
+        -   I should find a straightforward process to create a new product.
+    -   This feature allows me to conveniently sell my products to other users.
 
-### Viewing my products
+### Viewing Products
 
-* As a logged-in user, I want to be able to view a list of my products in one area.
-  * When I'm on the `/products/my-store` page:
-    * I can view all the products I posted.
+-   As a logged-in user, I want a dedicated area where I can conveniently view all my posted products.
+    
+    -   When I access the `/products/my-store` page:
+        -   I expect to see a comprehensive list of all the products I have posted.
+-   As a logged-in user, I want the ability to view specific product details, including associated images, reviews, and review images.
+    
+    -   When I visit the `/products/:productId` page:
+        -   I should be able to access detailed information about the product, including reviews, review images, and product images.
 
-* As a logged in user, I want to be able to view a specific product and its associated images, reviews, and review images.
-  * When I'm on the `/products/:productsId` page:
-    * I can view the details of the product, as well as the associated reviews, review images, and product images.
-      
+### Product Updates
 
-### Updating products
+-   As a logged-in user, I want to easily edit my products by clicking an associated edit button.
+    -   When I browse the `/products/:productId` pages:
+        -   I expect to find an intuitive "Edit" button that allows me to modify the details of a product I own.
+    -   This feature enables me to conveniently update the product's name, stock quantity, description, or price.
 
-* As a logged in user, I want to be able to edit my products by clicking an edit button associated with the product.
-  * When I'm on the `/products/:productId` pages:
-    * I can click "Edit" to make changes to a product I own.
-      * So that I can edit the name, stock quantity, description, or price. 
+### Product Deletion
 
-### Deleting product
+-   As a logged-in user, I want a simple way to delete my products by clicking a dedicated delete button.
+    -   When I navigate to the `/products/:productId` pages:
+        -   I expect to find a "Delete" button that enables me to permanently remove a product I own.
 
-* As a logged in user, I want to be able to delete my product by clicking a delete button associated with the product.
-  * When I'm on the `/products/:productId` pages:
-    * I can click "Delete" to permanently delete a product I own.
-      
-## Reviews
+## Review Management
 
-### Create an review
+### Review Creation
 
-* As a logged-in user, I want to be able to create a new review.
-  * When I'm on the `/products/productId` page:
-      * So that I can share my opinions about the product with other potential buyers.
+-   As a logged-in user, I want the ability to create new reviews.
+    -   When I visit the `/products/productId` page:
+        -   I should find a convenient option to share my opinions about the product with other potential buyers.
 
-### Viewing reviews
+### Viewing Reviews
 
-* As a logged-in user, I want to be able to view all of my reviews I've posted in one spot.
-  * When I'm on the `/reviews/current` page:
-    * I can view all the reviews I've posted.      
+-   As a logged-in user, I want a centralized location where I can conveniently view all the reviews I've posted.
+    -   When I access the `/reviews/current` page:
+        -   I expect to see a comprehensive list of all the reviews I've posted.
 
-### Updating reviews 
+### Review Updates
 
-* As a logged-in user, I want to be able to edit my reviews by clicking an edit button associated with the review.
-  * When I'm on the `/products/:productId` pages:
-    * I can click "Edit" to make changes to a review I own.
-      * So that I can add/remove review images or change my star rating/review text" 
+-   As a logged-in user, I want to easily edit my reviews by clicking an associated edit button.
+    -   When I browse the `/products/:productId` pages:
+        -   I should find an intuitive "Edit" button that allows me to make changes to a review I own.
+    -   This feature enables me to conveniently add or remove review images, as well as modify my star rating or review text.
 
-### Deleting reviews
+### Review Deletion
 
-* As a logged in user, I want to be able to delete my reviews by clicking a delete button associated with the review.
-  * When I'm on the `/products/:productId` pages:
-    * I can click "Delete" to permanently delete an review I own.
+-   As a logged-in user, I want a simple way to delete my reviews by clicking a dedicated delete button.
+    -   When I navigate to the `/products/:productId` pages:
+        -   I expect to find a "Delete" button that enables me to permanently remove a review I own.
 
-## Cart
+## Cart Management
 
-### View my cart
+### Viewing My Cart
 
-* As a logged-in user, I want to be able to view my cart with all my cart items.
-  * When I'm on the `/cart` page:
-    * I can view all the items in my cart. 
+-   As a logged-in user, I want the ability to easily view the contents of my cart, including all cart items.
+    -   When I access the `/cart` page:
+        -   I expect to see a clear overview of all the items in my cart.
 
-### Add items to my cart
+### Adding Items to My Cart
 
-* As a logged-in user, I want to be able to add items to my cart.
-  * When I'm on the `products/productId` pages:
-    * I can select a button that will add that item to my cart. 
+-   As a logged-in user, I want a straightforward process to add items to my cart.
+    -   When I visit the `products/productId` pages:
+        -   I should find a button that allows me to add the item to my cart with a single click.
 
-### Update my cart
+### Updating My Cart
 
-* As a logged-in user, I want to be able to update the items in my cart.
-  * When I'm on the `/cart` page:
-    * I can update the quantity of any item in my cart.
+-   As a logged-in user, I want the ability to conveniently update the items in my cart.
+    -   When I navigate to the `/cart` page:
+        -   I expect to find options that allow me to adjust the quantity of any item in my cart.
 
-### Delete items in my cart
+### Removing Items from My Cart
 
-* As a logged-in user, I want to be able to delete the items in my cart.
-  * When I'm on the `/cart` page:
-    * I can delete any of the items in my cart. 
+-   As a logged-in user, I want a simple method to remove items from my cart.
+    -   When I access the `/cart` page:
+        -   I should find options that allow me to delete any item from my cart.
