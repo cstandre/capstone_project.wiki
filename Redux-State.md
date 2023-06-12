@@ -25,7 +25,7 @@
               {
                 id: 1,
                 image: "image_url",
-                is_preview: False
+                is_preview: "False"
               }
             }],
            reviews: [{
@@ -52,7 +52,7 @@
          {
            id: 1,
            owner_id: 1,
-           product_name: Nike Sportswear Club Fleece Women\'s Oversized Crop Graphic Hoodie,
+           product_name: "Nike Sportswear Club Fleece Women\'s Oversized Crop Graphic Hoodie",
            price: '70.00',
            brand: "Nike",
            stock_quantity: 3, 
