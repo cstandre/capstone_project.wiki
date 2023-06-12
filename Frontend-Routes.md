@@ -51,7 +51,7 @@ This page displays the same form to create a product but already has the values 
 
 ## `/products/user_store`
 
-### View all current uses products
+### View all current users products
 
 * `GET /products/user-cart`
 
